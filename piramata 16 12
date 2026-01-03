@@ -1,0 +1,69 @@
+#include <stdio.h>
+void add();
+void sub();
+int* ptr1,ptr2;
+
+int glob = 10 ;
+ptr2 = &glob;
+int main()
+{
+ int glob;
+ ptr1=&glob;
+ glob=5;
+ add();
+ printf("val = %d\n",glob);
+ sub();
+ printf("val = %d\n",glob);
+ printf("%d",ptr1);
+
+ return 0;
+}
+void add()
+{
+glob++;
+printf("%d memort space %d\n",glob,ptr2);
+
+}
+void sub()
+{
+    glob--;
+    printf("%d memort space %d\n",glob,ptr2);
+}
+
+
+
+//balamonttes code
+#include <stdio.h>
+void add();
+void sub();
+int* ptr1;
+
+int glob = 10 ;
+
+int main()
+{
+ int* ptr2; 
+ int glob = 5;
+ ptr2= &glob;
+
+ add();
+ printf("val = %d\n",glob);
+ sub();
+ printf("val = %d\n",glob);
+ printf("%d", ptr2);
+
+ return 0;
+}
+void add()
+{
+      glob++;
+      ptr1 = &glob;
+      printf("%d %d\n",glob, ptr1);
+
+}
+void sub()
+{
+    glob--;
+    ptr1 = &glob;
+    printf("%d %d\n",glob, ptr1);
+}
